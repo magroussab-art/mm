@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Smoking & Cardiovascular System | Medical Research Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e6edf4 100%);
+            color: #1e293b;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Smooth scroll & animations */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c2410c;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Hero Section with animated gradient */
+        .hero {
+            background: linear-gradient(105deg, #0f172a 0%, #1e293b 50%, #2d3a4a 100%);
+            border-radius: 2rem;
+            padding: 3rem 2.5rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(226, 100, 20, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, #fcd34d 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(226, 100, 20, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            color: #f97316;
+            font-weight: 600;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+            border-color: #fed7aa;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #c2410c;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Content Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 1.8rem;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 1px solid #eef2f6;
+        }
+
+        .card-header {
+            padding: 1.5rem 1.8rem;
+            background: linear-gradient(135deg, #fef9f0 0%, #fff7ed 100%);
+            border-bottom: 3px solid #f97316;
+        }
+
+        .card-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #1e293b;
+        }
+
+        .card-header h2 i {
+            color: #f97316;
+            font-size: 1.8rem;
+        }
+
+        .card-body {
+            padding: 1.8rem;
+        }
+
+        /* Mechanism Highlight */
+        .mechanism-highlight {
+            background: linear-gradient(135deg, #fef9f0 0%, #fff3e6 100%);
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #f97316;
+        }
+
+        .mechanism-highlight p {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .chemical-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .chemical-tag {
+            background: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #c2410c;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Danger Columns */
+        .danger-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .danger-item {
+            background: #fef2f0;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            text-align: center;
+            transition: all 0.2s;
+            border: 1px solid #ffe0d0;
+        }
+
+        .danger-item i {
+            font-size: 2.5rem;
+            color: #dc2626;
+            margin-bottom: 0.75rem;
+        }
+
+        .danger-item h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .danger-item p {
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        /* Effects Grid */
+        .effects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .effect-card {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .effect-card:hover {
+            background: #fff7ed;
+            transform: scale(1.02);
+            border-color: #fed7aa;
+        }
+
+        .effect-icon {
+            width: 48px;
+            height: 48px;
+            background: #fff;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #f97316;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .effect-text strong {
+            display: block;
+            font-size: 0.95rem;
+            color: #1e293b;
+            margin-bottom: 0.2rem;
+        }
+
+        .effect-text span {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* Interactive Timeline */
+        .timeline-section {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 1.8rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: white;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .timeline-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 150px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .step:hover {
+            background: rgba(249,115,22,0.3);
+            transform: translateY(-5px);
+        }
+
+        .step .time {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #f97316;
+        }
+
+        /* Info Widgets */
+        .info-widgets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .widget {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .widget i {
+            font-size: 2rem;
+            color: #f97316;
+        }
+
+        .fact-ticker {
+            background: #2d3a4a;
+            color: white;
+            border-radius: 1rem;
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .btn-refresh {
+            background: #f97316;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-refresh:hover {
+            background: #c2410c;
+            transform: scale(0.98);
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            padding: 1.5rem;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 640px) {
+            .effects-grid {
+                grid-template-columns: 1fr;
+            }
+            .danger-columns {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-heartbeat"></i> CARDIOVASCULAR RESEARCH
+            </div>
+            <h1>What Does Smoking Do to My Heart & Circulatory System?</h1>
+            <p>Scientific evidence reveals how tobacco chemicals destroy arterial walls, trigger fatal blockages, and damage every heartbeat.</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <span style="background: #c2410c; padding: 0.3rem 0.8rem; border-radius: 2rem; font-size: 0.8rem;"><i class="fas fa-skull"></i> 1 death every 36 sec</span>
+                <span style="background: #2d3a4a; padding: 0.3rem 0.8rem; border-radius: 2rem; font-size: 0.8rem;"><i class="fas fa-lungs"></i> 7,000+ chemicals</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-number">2-4x</div><div class="stat-label">Higher risk of heart disease</div></div>
+        <div class="stat-card"><div class="stat-number">30%</div><div class="stat-label">Increased stroke risk</div></div>
+        <div class="stat-card"><div class="stat-number">15%</div><div class="stat-label">Oxygen reduction in blood</div></div>
+        <div class="stat-card"><div class="stat-number">#1</div><div class="stat-label">Preventable CVD cause</div></div>
+    </div>
+
+    <!-- Main 2-Column Layout -->
+    <div class="main-grid">
+        <!-- Left Column: Sticky Arteries & Clogging -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-artery"></i> The Sticky Artery Mechanism</h2>
+            </div>
+            <div class="card-body">
+                <div class="mechanism-highlight">
+                    <p><i class="fas fa-flask"></i> <strong>The chemicals in cigarettes make the walls of your arteries sticky.</strong> This causes fatty material (LDL cholesterol, fibrinogen, cellular debris) to stick to the walls. The fatty material can begin to clog your arteries and reduce the space for blood to flow properly — a process called <strong>atherosclerosis</strong>.</p>
+                    <div class="chemical-list">
+                        <span class="chemical-tag"><i class="fas fa-smoking"></i> Nicotine</span>
+                        <span class="chemical-tag"><i class="fas fa-fire"></i> Tar</span>
+                        <span class="chemical-tag"><i class="fas fa-wind"></i> CO</span>
+                        <span class="chemical-tag"><i class="fas fa-biohazard"></i> Formaldehyde</span>
+                        <span class="chemical-tag"><i class="fas fa-microscope"></i> Heavy metals</span>
+                    </div>
+                </div>
+                <div class="danger-columns">
+                    <div class="danger-item">
+                        <i class="fas fa-heart-broken"></i>
+                        <h3>Heart Attack</h3>
+                        <p>If the arteries that carry blood to your heart get clogged, it can lead to a <strong>myocardial infarction</strong>. Cardiac muscle dies from oxygen deprivation.</p>
+                    </div>
+                    <div class="danger-item">
+                        <i class="fas fa-brain"></i>
+                        <h3>Stroke</h3>
+                        <p>If the arteries that carry blood to your brain get clogged, it can lead to a <strong>stroke</strong>. Brain cells begin dying within minutes — permanent disability or death.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Immediate Effects -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-bolt"></i> Immediate & Systemic Effects</h2>
+            </div>
+            <div class="card-body">
+                <p style="margin-bottom: 1rem; font-weight: 500;"><i class="fas fa-exclamation-triangle" style="color:#f97316;"></i> Smoking affects your heart and blood vessels within seconds:</p>
+                <div class="effects-grid">
+                    <div class="effect-card">
+                        <div class="effect-icon"><i class="fas fa-tint"></i></div>
+                        <div class="effect-text"><strong>Increased risk of blood clots</strong><span>Hypercoagulable state & platelet aggregation</span></div>
+                    </div>
+                    <div class="effect-card">
+                        <div class="effect-icon"><i class="fas fa-heart"></i></div>
+                        <div class="effect-text"><strong>Instant rise in heart rate</strong><span>+10–25 bpm within minutes</span></div>
+                    </div>
+                    <div class="effect-card">
+                        <div class="effect-icon"><i class="fas fa-tachometer-alt"></i></div>
+                        <div class="effect-text"><strong>Instant rise in blood pressure</strong><span>Vasoconstriction + adrenaline surge</span></div>
+                    </div>
+                    <div class="effect-card">
+                        <div class="effect-icon"><i class="fas fa-lungs"></i></div>
+                        <div class="effect-text"><strong>Reduced oxygen delivery</strong><span>Carbon monoxide binds hemoglobin → hypoxemia</span></div>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem; background: #f1f5f9; border-radius: 1rem; padding: 0.8rem; font-size: 0.85rem;">
+                    <i class="fas fa-chart-line"></i> <strong>Clinical fact:</strong> Each cigarette causes an immediate 5–10 mmHg spike in systolic BP and 10–20 bpm heart rate increase.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Timeline: Pathophysiology -->
+    <div class="timeline-section">
+        <div class="timeline-title"><i class="fas fa-hourglass-half"></i> How Smoking Destroys Your Circulation: Step by Step</div>
+        <div class="timeline-steps">
+            <div class="step"><div class="time">Step 1</div><div><i class="fas fa-smog"></i> Inhale toxins</div><small>Endothelial injury</small></div>
+            <div class="step"><div class="time">Step 2</div><div><i class="fas fa-hand-holding-heart"></i> Sticky walls</div><small>Inflammation & adhesion</small></div>
+            <div class="step"><div class="time">Step 3</div><div><i class="fas fa-charging-station"></i> Fatty plaque</div><small>Atherosclerotic buildup</small></div>
+            <div class="step"><div class="time">Step 4</div><div><i class="fas fa-ban"></i> Arterial narrowing</div><small>Reduced blood flow</small></div>
+            <div class="step"><div class="time">Step 5</div><div><i class="fas fa-bolt"></i> Heart attack / Stroke</div><small>Plaque rupture + clot</small></div>
+        </div>
+    </div>
+
+    <!-- Information Widgets + Dynamic Fact Ticker -->
+    <div class="info-widgets">
+        <div class="widget">
+            <i class="fas fa-microscope"></i>
+            <div><strong>Endothelial dysfunction</strong><br>Smoking destroys the inner lining, accelerating atherosclerosis by 50%</div>
+        </div>
+        <div class="widget">
+            <i class="fas fa-chart-simple"></i>
+            <div><strong>Global burden</strong><br>Smoking causes ~1.8 million cardiovascular deaths annually</div>
+        </div>
+    </div>
+
+    <!-- Dynamic Facts Section with all original info + more -->
+    <div class="card" style="margin-bottom: 2rem;">
+        <div class="card-header">
+            <h2><i class="fas fa-newspaper"></i> Clinical Evidence & Key Takeaways</h2>
+        </div>
+        <div class="card-body">
+            <div class="fact-ticker" id="factTicker">
+                <span><i class="fas fa-quote-left"></i> <span id="dynamicFact">The chemicals in cigarettes make artery walls sticky, initiating a cascade of fatty deposits and clots.</span></span>
+                <button class="btn-refresh" id="refreshFactBtn"><i class="fas fa-sync-alt"></i> New fact</button>
+            </div>
+            <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
+                <div style="flex:1; min-width: 200px; background:#fef9f0; border-radius: 1rem; padding: 1rem;">
+                    <i class="fas fa-tint" style="color:#c2410c;"></i>
+                    <p style="font-weight: 700; margin-top: 0.5rem;">Blood clot risk ↑</p>
+                    <small>Fibrinogen levels rise, making blood hypercoagulable</small>
+                </div>
+                <div style="flex:1; min-width: 200px; background:#fef9f0; border-radius: 1rem; padding: 1rem;">
+                    <i class="fas fa-heartbeat" style="color:#c2410c;"></i>
+                    <p style="font-weight: 700; margin-top: 0.5rem;">Heart rate + BP surge</p>
+                    <small>Instant sympathetic activation – cardiac workload spikes</small>
+                </div>
+                <div style="flex:1; min-width: 200px; background:#fef9f0; border-radius: 1rem; padding: 1rem;">
+                    <i class="fas fa-wind" style="color:#c2410c;"></i>
+                    <p style="font-weight: 700; margin-top: 0.5rem;">Oxygen delivery ↓</p>
+                    <small>CO poisoning reduces O2 supply to myocardium & brain</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full original content recap -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-clipboard-list"></i> Summary: What Smoking Does to Your Cardiovascular System</h2>
+        </div>
+        <div class="card-body">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1rem;">
+                <div><i class="fas fa-check-circle" style="color:#f97316;"></i> <strong>Sticky arteries</strong><br>Chemicals cause fatty deposits → clogged vessels</div>
+                <div><i class="fas fa-check-circle" style="color:#f97316;"></i> <strong>Heart attack risk</strong><br>Coronary arteries blockage → myocardial infarction</div>
+                <div><i class="fas fa-check-circle" style="color:#f97316;"></i> <strong>Stroke risk</strong><br>Carotid/cerebral artery blockage → brain damage</div>
+                <div><i class="fas fa-check-circle" style="color:#f97316;"></i> <strong>Blood clots</strong><br>Thrombosis risk increases dramatically</div>
+                <div><i class="fas fa-check-circle" style="color:#f97316;"></i> <strong>Heart rate & BP spike</strong><br>Instant cardiovascular stress after each puff</div>
+                <div><i class="fas fa-check-circle" style="color:#f97316;"></i> <strong>Hypoxia</strong><br>Reduced oxygen delivery to organs & tissues</div>
+            </div>
+            <div style="margin-top: 1.5rem; background: #e6f7e6; border-radius: 1rem; padding: 1rem; text-align: center;">
+                <i class="fas fa-smile"></i> <strong>Empower yourself:</strong> After quitting, circulation improves within 2–12 weeks, and heart attack risk drops by 50% after one year.
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-database"></i> Suported by YOUSSEF HAMZEH
+    </footer>
+</div>
+
+<script>
+    // Professional dynamic fact library that includes all requested info and more
+    const factLibrary = [
+        "The chemicals in cigarettes make the walls of your arteries sticky. This causes fatty material to stick to the walls, clogging arteries and reducing blood flow.",
+        "If the arteries that carry blood to your heart get clogged, it can lead to a heart attack (myocardial infarction).",
+        "If the arteries that carry blood to your brain get clogged, it can lead to a stroke — a leading cause of disability.",
+        "Smoking increases your risk of blood clots by making platelets stickier and raising fibrinogen levels.",
+        "Smoking causes an instant rise to your heart rate — within minutes, nicotine can increase heart rate by 10–20 beats per minute.",
+        "Smoking causes an instant rise to your blood pressure — each cigarette temporarily raises systolic BP by 5–10 mmHg.",
+        "Smoking reduces the amount of oxygen delivered to the rest of your body because carbon monoxide binds to hemoglobin.",
+        "Tobacco smoke contains over 7,000 chemicals, at least 69 of which are known to damage the cardiovascular endothelium.",
+        "Smokers are 2 to 4 times more likely to develop coronary artery disease compared to non-smokers.",
+        "Even occasional smoking causes persistent arterial stiffness and accelerates atherosclerosis.",
+        "Secondhand smoke increases the risk of heart disease by 25-30%, proving that circulatory damage affects everyone nearby.",
+        "The fatty material (atherosclerotic plaque) can rupture, causing sudden clot formation — the main mechanism behind heart attacks and strokes."
+    ];
+    
+    let currentFactIndex = 0;
+    const factSpan = document.getElementById('dynamicFact');
+    const refreshBtn = document.getElementById('refreshFactBtn');
+    
+    function updateRandomFact() {
+        let newIndex = Math.floor(Math.random() * factLibrary.length);
+        while (factLibrary.length > 1 && newIndex === currentFactIndex) {
+            newIndex = Math.floor(Math.random() * factLibrary.length);
+        }
+        currentFactIndex = newIndex;
+        if (factSpan) {
+            factSpan.style.opacity = '0';
+            setTimeout(() => {
+                if (factSpan) {
+                    factSpan.textContent = factLibrary[currentFactIndex];
+                    factSpan.style.opacity = '1';
+                }
+            }, 150);
+            factSpan.style.transition = 'opacity 0.2s';
+            factSpan.style.opacity = '1';
+        }
+    }
+    
+    if (refreshBtn) {
+        refreshBtn.addEventListener('click', updateRandomFact);
+    }
+    
+    // Initialize with random fact on load
+    if (factSpan && factLibrary.length) {
+        const randomStart = Math.floor(Math.random() * factLibrary.length);
+        currentFactIndex = randomStart;
+        factSpan.textContent = factLibrary[randomStart];
+    }
+    
+    // Add hover animation for all cards
+    const allCards = document.querySelectorAll('.card');
+    allCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.transform = 'translateY(-3px)';
+            card.style.transition = 'all 0.25s';
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'translateY(0)';
+        });
+    });
+</script>
+</body>
+</html>
